@@ -29,6 +29,9 @@
     "type": "git",
     "url": "https://github.com/lwn2210/kampung-indonesia-3d.git"
   },
+  "scripts": {
+    "test": "node --test tests/library.test.js"
+  },
   "type": "module",
   "version": "0.2.0"
 }
