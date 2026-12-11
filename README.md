@@ -2,7 +2,7 @@
 
 Satu kampung Indonesia lengkap sebagai **library 3D** — low-poly, siap pakai untuk game / Three.js / Blender.
 
-Isinya: rumah joglo, rumah panggung, rumah kampung, warung, masjid berkubah, saung, sumur, gapura, 4 petak sawah, kolam, pohon kelapa, dan **12 warga** (petani bercaping di sawah, ibu-ibu berhijab, bapak-bapak berpeci, anak kecil).
+Isinya: rumah joglo, rumah panggung, 7 rumah kampung, warung, masjid berkubah, **balai desa** dengan tiang bendera merah putih, **pasar kecil** 3 lapak, gerobak bakso, pos ronda, lapangan bola dengan pohon beringin, kebun sayur, kandang kambing, kerbau di sawah, orang-orangan sawah, sungai dengan jembatan, bebek, motor, sepeda, pickup, umbul-umbul, saung, sumur, gapura, 4 petak sawah, kolam, pohon kelapa, dan **25 warga** (petani bercaping, pedagang pasar, ibu-ibu berhijab, bapak-bapak berpeci, anak sekolah, anak main bola).
 
 Modelnya satu file `.glb` (glTF Binary), skala meter, Y-up, lahan ±70 × 70 m. Di library ini modelnya di-embed sebagai base64, jadi tidak ada file binary terpisah yang perlu di-hosting.
 

@@ -400,6 +400,233 @@ for cx, cz, a in [(-10, -8, 0.5), (-9, -7, 2.0)]:
 for hx, hz, hr, hh in [(-30, -30, 13, 9), (30, -30, 11, 7), (-32, 30, 12, 8), (32, 30, 10, 6)]:
     add(cone(hr, hh, [hx, -0.5, hz], GRASS2, sections=24))
 
+# ---------- isi tambahan v0.2: lebih ramai ----------
+# Rumah tambahan
+house_biasa(-22, -21, 0, wall=(238, 220, 190), roof=ROOF_D)
+house_biasa(8, -22, 0, wall=(210, 230, 220), roof=ROOF)
+house_biasa(-16, 25, math.pi, wall=(245, 225, 200), roof=ROOF)
+house_biasa(9, 25, math.pi, wall=(225, 215, 240), roof=ROOF_D)
+
+# Balai desa + tiang bendera merah putih
+local = []
+local.append(box([9.0, 0.5, 6.5], [0, 0.25, 0], STONE))
+local.append(box([8.0, 3.0, 5.0], [0, 2.0, 0], (250, 245, 230)))
+local.append(box([2.2, 0.5, 0.15], [0, 3.1, 2.55], (40, 110, 70)))  # papan nama
+local.append(box([1.2, 2.0, 0.15], [0, 1.5, 2.52], DARK))
+for sx in (-1, 1):
+    local.append(box([1.1, 1.1, 0.12], [sx*2.6, 2.2, 2.52], (90, 140, 180)))
+    local.append(cyl(0.16, 3.0, [sx*3.7, 2.0, 2.4], WOOD, sections=8))
+local.extend(gable_roof(8.6, 5.8, 2.0, 3.5, ROOF_D))
+for m in local:
+    add(rot_y_mesh(m, 0, 21, -23))
+add(cyl(0.07, 6.0, [21, 3.0, -19.3], STONE_D, sections=8))
+add(box([1.5, 0.45, 0.06], [21.8, 5.55, -19.3], RED))       # bendera merah
+add(box([1.5, 0.45, 0.06], [21.8, 5.1, -19.3], WHITE))      # bendera putih
+person(19.5, -19, 0.4, (70, 130, 90), (60, 60, 60), hat='peci')
+
+# Pasar kecil: 3 lapak dengan awning warna-warni
+def lapak(x, z, awning, fruit):
+    local = []
+    local.append(box([2.4, 0.9, 1.2], [0, 0.55, 0], WOOD_L))          # meja
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            local.append(box([0.12, 2.2, 0.12], [sx*1.1, 1.1, sz*0.55], WOOD))
+    awn = box([2.8, 0.1, 1.8], [0, 2.3, 0], awning)
+    local.append(awn)
+    for i, fx in enumerate((-0.7, 0, 0.7)):
+        local.append(box([0.55, 0.35, 0.55], [fx, 1.15, 0], WOOD))    # keranjang
+        for j in range(3):
+            local.append(sphere(0.13, [fx - 0.12 + j*0.12, 1.4, 0], fruit))
+    for m in local:
+        add(rot_y_mesh(m, math.pi, x, z))
+lapak(8, 5.5, RED, (255, 150, 40))
+lapak(11, 5.5, (40, 160, 140), (220, 60, 60))
+lapak(14, 5.5, (240, 190, 50), (90, 190, 90))
+person(8, 7.2, math.pi, (220, 120, 160), (90, 70, 90), hat='hijab')   # pedagang
+person(11, 4.0, 0, (80, 120, 200), (60, 60, 70))                     # pembeli
+person(14, 7.2, math.pi, (240, 180, 80), (80, 70, 60), hat='hijab')  # pedagang
+
+# Gerobak bakso + pedagang
+local = []
+local.append(box([1.8, 1.1, 0.9], [0, 0.95, 0], (70, 150, 200)))
+local.append(box([1.9, 0.1, 1.0], [0, 1.55, 0], WOOD_L))
+local.append(cyl(0.35, 0.12, [-0.6, 0.35, 0.5], DARK, sections=12, rot_x=math.pi/2))
+local.append(cyl(0.35, 0.12, [0.6, 0.35, 0.5], DARK, sections=12, rot_x=math.pi/2))
+local.append(cyl(0.05, 1.6, [0, 2.2, 0], WOOD, sections=8))
+local.append(cone(1.15, 0.45, [0, 2.9, 0], (240, 90, 90), sections=12))  # payung
+local.append(cyl(0.3, 0.35, [-0.4, 1.75, 0], STONE, sections=12))       # panci
+for m in local:
+    add(rot_y_mesh(m, -0.4, 16.5, 3.8))
+person(16.5, 5.1, math.pi, (250, 250, 250), (60, 60, 60))
+
+# Pos ronda + kentongan
+local = []
+local.append(box([3.0, 0.35, 2.6], [0, 0.55, 0], WOOD_L))
+for sx in (-1, 1):
+    for sz in (-1, 1):
+        local.append(box([0.18, 2.0, 0.18], [sx*1.35, 1.4, sz*1.15], WOOD))
+local.append(cone(2.4, 1.5, [0, 2.4, 0], ROOF, sections=4, rot_y=math.pi/4))
+local.append(box([2.4, 0.15, 0.45], [0, 1.0, 0], WOOD))
+local.append(cyl(0.16, 0.7, [1.1, 1.7, 1.0], WOOD, sections=10))  # kentongan
+for m in local:
+    add(rot_y_mesh(m, 0.3, -18, 4.5))
+person(-18, 4.5, 0.3, (90, 90, 160), (55, 55, 65), hat='peci')
+
+# Lapangan + pohon beringin + gawang
+add(box([14, 0.12, 9], [-24, 0.06, 23], (96, 176, 84)))
+for gx in (-30.5, -17.5):
+    add(cyl(0.07, 1.8, [gx, 0.9, 21.5], WHITE, sections=8))
+    add(cyl(0.07, 1.8, [gx, 0.9, 24.5], WHITE, sections=8))
+    add(box([0.1, 0.1, 3.1], [gx, 1.85, 23], WHITE))
+add(sphere(0.32, [-23, 0.32, 23], WHITE))
+add(sphere(0.14, [-23, 0.45, 23], DARK))
+# beringin besar
+add(cyl(0.55, 3.2, [-31, 1.6, 17.5], TRUNK, sections=10))
+for dx, dy, dz, r in [(0, 4.4, 0, 2.6), (1.6, 3.8, 0.6, 1.8), (-1.5, 3.9, -0.5, 1.8), (0.4, 5.2, -0.6, 1.7)]:
+    add(sphere(r, [-31+dx, dy, 17.5+dz], GREEN_D))
+for i in range(5):  # akar gantung
+    add(cyl(0.05, 2.2, [-31 + (i-2)*0.9, 2.4, 17.5 + (0.6 if i % 2 else -0.6)], TRUNK, sections=6))
+add(box([2.4, 0.18, 0.6], [-28.5, 0.55, 18.5], WOOD))
+person(-22, 22, 1.2, (230, 70, 70), (40, 40, 90), scale=0.7)
+person(-25, 24, -1.0, (60, 160, 220), (40, 40, 90), scale=0.7)
+
+# Kebun sayur
+add(box([11, 0.3, 7], [24, 0.15, 24], SOIL))
+for row in range(4):
+    for col in range(6):
+        add(sphere(0.32, [19.8 + col*1.7, 0.5, 21.6 + row*1.6], (80, 190, 90), scale=(1, 0.75, 1)))
+person(24, 20.2, 0, (150, 200, 90), (70, 60, 50), hat='caping')
+
+# Kandang kambing
+for fx in range(-33, -26):
+    add(cyl(0.06, 1.1, [fx, 0.55, -19], BAMBOO, sections=6))
+    add(cyl(0.06, 1.1, [fx, 0.55, -25], BAMBOO, sections=6))
+add(box([7, 0.08, 0.08], [-29.5, 1.0, -19], BAMBOO))
+add(box([7, 0.08, 0.08], [-29.5, 1.0, -25], BAMBOO))
+def kambing(x, z, rot, color=(235, 230, 220)):
+    local = []
+    local.append(box([0.9, 0.55, 0.45], [0, 0.75, 0], color))
+    local.append(box([0.4, 0.35, 0.3], [0.6, 1.0, 0], color))
+    for sx in (-0.3, 0.3):
+        for sz in (-0.15, 0.15):
+            local.append(box([0.11, 0.55, 0.11], [sx, 0.28, sz], color))
+    local.append(cone(0.07, 0.3, [0.55, 1.25, 0.12], STONE_D, sections=6))
+    local.append(cone(0.07, 0.3, [0.55, 1.25, -0.12], STONE_D, sections=6))
+    for m in local:
+        add(rot_y_mesh(m, rot, x, z))
+kambing(-30, -22, 0.5)
+kambing(-28, -23.5, -0.8, color=(190, 160, 130))
+kambing(-31.5, -23, 2.2, color=(120, 100, 85))
+add(cone(0.8, 0.7, [-27.5, 0.1, -21], THATCH, sections=10))  # tumpukan jerami
+
+# Kerbau di sawah + orang-orangan sawah
+local = []
+local.append(box([1.9, 1.0, 0.9], [0, 1.0, 0], (85, 80, 85)))
+local.append(box([0.7, 0.6, 0.6], [1.25, 1.05, 0], (70, 65, 70)))
+for sx in (-0.7, 0.7):
+    for sz in (-0.3, 0.3):
+        local.append(box([0.22, 0.8, 0.22], [sx, 0.4, sz], (70, 65, 70)))
+local.append(box([0.12, 0.12, 1.3], [1.35, 1.45, 0], (220, 210, 190)))  # tanduk
+for m in local:
+    add(rot_y_mesh(m, 0.7, 26, -14))
+add(cyl(0.07, 2.0, [-29, 1.0, 9], WOOD, sections=8))
+add(box([1.3, 0.1, 0.1], [-29, 1.65, 9], WOOD))
+add(box([0.55, 0.7, 0.25], [-29, 1.3, 9], (200, 90, 70)))
+add(sphere(0.2, [-29, 1.95, 9], (212, 172, 132)))
+add(cone(0.4, 0.2, [-29, 2.08, 9], THATCH, sections=10))
+
+# Sungai di selatan + jembatan + bebek
+add(box([70, 0.18, 3.2], [0, 0.09, 31], (80, 170, 210)))
+for i in range(9):
+    add(sphere(0.45, [-30 + i*7.5, 0.2, 29.2], STONE, scale=(1, 0.55, 1)))
+for i in range(5):
+    add(box([3.2, 0.18, 0.75], [-2, 0.55, 29.4 + i*0.8], WOOD_L))  # papan jembatan
+for sx in (-1, 1):
+    add(box([0.12, 0.12, 3.6], [-2 + sx*1.55, 1.25, 31], WOOD))
+    for pz in (29.6, 31, 32.4):
+        add(box([0.12, 0.9, 0.12], [-2 + sx*1.55, 0.85, pz], WOOD))
+def bebek(x, z, rot):
+    local = []
+    local.append(sphere(0.32, [0, 0.35, 0], WHITE, scale=(1.25, 0.85, 1)))
+    local.append(sphere(0.17, [0.35, 0.62, 0], WHITE))
+    local.append(box([0.25, 0.08, 0.18], [0.55, 0.6, 0], (255, 170, 40)))
+    for m in local:
+        add(rot_y_mesh(m, rot, x, z))
+bebek(24, 7.2, 0.6); bebek(26, 8.6, -1.2); bebek(6, 31, 1.4); bebek(8.5, 30.6, 0.2)
+
+# Kendaraan: motor, sepeda, pickup
+def motor(x, z, rot, color):
+    local = []
+    local.append(cyl(0.34, 0.12, [0.65, 0.34, 0], DARK, sections=14, rot_x=math.pi/2))
+    local.append(cyl(0.34, 0.12, [-0.65, 0.34, 0], DARK, sections=14, rot_x=math.pi/2))
+    local.append(box([1.15, 0.32, 0.3], [0, 0.62, 0], color))
+    local.append(box([0.55, 0.14, 0.32], [-0.25, 0.88, 0], DARK))  # jok
+    local.append(box([0.1, 0.55, 0.1], [0.62, 0.85, 0], STONE_D))
+    local.append(box([0.08, 0.08, 0.55], [0.62, 1.12, 0], STONE_D))  # stang
+    for m in local:
+        add(rot_y_mesh(m, rot, x, z))
+motor(5, 1.4, 0, RED)
+motor(-16, -1.4, math.pi, BLUE)
+person(5, 1.4, -math.pi/2, (60, 60, 60), (50, 50, 70))  # pengendara (berdiri di motor, low-poly)
+def sepeda(x, z, rot):
+    local = []
+    local.append(cyl(0.36, 0.06, [0.55, 0.36, 0], DARK, sections=14, rot_x=math.pi/2))
+    local.append(cyl(0.36, 0.06, [-0.55, 0.36, 0], DARK, sections=14, rot_x=math.pi/2))
+    local.append(box([1.0, 0.08, 0.08], [0, 0.75, 0], (40, 160, 120)))
+    local.append(box([0.35, 0.08, 0.25], [-0.35, 0.95, 0], DARK))
+    local.append(box([0.08, 0.08, 0.45], [0.55, 1.0, 0], STONE_D))
+    for m in local:
+        add(rot_y_mesh(m, rot, x, z))
+sepeda(20, -5.2, 0.5)
+# pickup bak terbuka
+local = []
+local.append(box([1.5, 0.85, 1.5], [1.15, 0.95, 0], (240, 240, 240)))   # kabin
+local.append(box([0.7, 0.55, 1.4], [1.55, 1.35, 0], (90, 140, 180)))    # kaca
+local.append(box([2.2, 0.7, 1.6], [-0.9, 0.85, 0], (90, 150, 90)))      # bak
+local.append(box([2.0, 0.5, 1.4], [-0.9, 1.3, 0], THATCH))              # muatan jerami
+for wx in (1.25, -1.25):
+    for wz in (-0.8, 0.8):
+        local.append(cyl(0.42, 0.18, [wx, 0.42, wz], DARK, sections=14, rot_x=math.pi/2))
+for m in local:
+    add(rot_y_mesh(m, 0, -24, 0.9))
+
+# Umbul-umbul sepanjang jalan utama
+umbul_colors = [RED, (240, 190, 50), (40, 160, 140), (80, 120, 220), (230, 120, 180)]
+for i, ux in enumerate(range(-20, 25, 8)):
+    uz = -3.2 if i % 2 == 0 else 3.2
+    add(cyl(0.05, 4.2, [ux, 2.1, uz], BAMBOO, sections=6))
+    add(box([0.55, 2.2, 0.05], [ux + 0.3, 3.0, uz], umbul_colors[i % len(umbul_colors)]))
+
+# Anak sekolah + tas, warga tambahan
+person(-5, 3.5, -0.6, (250, 250, 250), (180, 50, 50), scale=0.75)
+add(box([0.35, 0.45, 0.2], [-5.15, 0.95, 3.3], BLUE))
+person(-3.8, 4.2, -0.9, (250, 250, 250), (180, 50, 50), scale=0.75)
+add(box([0.35, 0.45, 0.2], [-3.95, 0.95, 4.0], RED))
+person(28, 18, 2.6, (200, 160, 90), (70, 60, 50), hat='caping')
+
+# Pohon & tanaman tambahan
+palm(-20, -26, h=5.5); palm(30, 20, h=5.0); palm(-33, 16, h=4.8)
+leafy_tree(16, -26, s=1.1); leafy_tree(-8, 28, s=0.9)
+banana(18, 27); banana(-20, 8)
+for bx, bz in [(32, -24), (-33, -18)]:  # rumpun bambu
+    for i in range(5):
+        _bh = 4.0 + (i % 3)
+        add(cyl(0.07, _bh, [bx + (i-2)*0.35, _bh/2, bz + (0.3 if i % 2 else -0.3)], (90, 170, 90), sections=6))
+    add(sphere(1.1, [bx, 4.6, bz], GREEN))
+# semak & bunga di depan rumah
+for sx, sz, fc in [(-17, -8, RED), (5, -9, (240, 190, 50)), (17, -8, (230, 120, 180)), (-9, 10, RED), (16, 11, (240, 190, 50))]:
+    add(sphere(0.55, [sx, 0.45, sz], GREEN_D, scale=(1, 0.8, 1)))
+    for j in range(4):
+        add(sphere(0.11, [sx - 0.3 + j*0.2, 0.85, sz + 0.25], fc))
+# kucing di dekat warung
+local = []
+local.append(box([0.55, 0.28, 0.25], [0, 0.32, 0], (240, 160, 80)))
+local.append(sphere(0.16, [0.38, 0.45, 0], (240, 160, 80)))
+local.append(cyl(0.04, 0.5, [-0.38, 0.55, 0], (240, 160, 80), sections=6, rot_z=0.7))
+for m in local:
+    add(rot_y_mesh(m, 0.8, 21, -5.5))
+
+
 # ---------- export ----------
 scene = trimesh.Scene()
 for i, m in enumerate(meshes):
