@@ -1,5 +1,5 @@
 {
-  "description": "Low-poly Indonesian village (kampung) 3D asset as a self-contained JS library \u2014 joglo, masjid, balai desa, pasar, sawah, sungai and 25 villagers in one embedded .glb",
+  "description": "Low-poly Indonesian village (kampung) 3D asset as a self-contained JS library \u2014 joglo, masjid, balai desa, sekolah, pasar, sawah, sungai and 35 villagers in one embedded .glb",
   "exports": {
     ".": "./src/index.js"
   },
@@ -30,5 +30,5 @@
     "url": "https://github.com/lwn2210/kampung-indonesia-3d.git"
   },
   "type": "module",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
