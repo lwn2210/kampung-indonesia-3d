@@ -11,7 +11,7 @@ export const KAMPUNG_META = {
   units: "metres",
   upAxis: "Y",
   groundSizeMetres: [70, 70],
-  villagers: 35,
+  villagers: 41,
   contents: [
     "rumah joglo",
     "rumah panggung",
@@ -56,6 +56,11 @@ export const KAMPUNG_META = {
     "sapi",
     "kuda",
     "lampion",
+    "pom mini",
+    "konter pulsa",
+    "laundry",
+    "halte",
+    "tenda hajatan",
     "warga",
   ],
 };
@@ -94,3 +99,5 @@ export async function loadKampung(GLTFLoader) {
 }
 
 export default loadKampung;
+
+export { ASSETS_2D, asset2DPath } from "./assets-2d.js";

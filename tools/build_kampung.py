@@ -833,6 +833,61 @@ for i, lz in enumerate((-2.6, -1.3, 0, 1.3, 2.6)):
 add(box([0.05, 0.05, 6.2], [-2, 4.55, 0], DARK))
 
 
+# ---------- isi tambahan v0.4 ----------
+def toko(x, z, rot, sign_color, wall):
+    local = []
+    local.append(box([4.6, 0.3, 3.8], [0, 0.15, 0], STONE))
+    local.append(box([4.2, 2.6, 3.4], [0, 1.6, 0], wall))
+    local.append(box([4.4, 0.55, 0.14], [0, 2.75, 1.72], sign_color))
+    local.append(box([3.2, 1.5, 0.12], [0, 1.35, 1.72], (90, 140, 180)))
+    local.append(box([4.6, 0.12, 1.1], [0, 2.25, 2.15], sign_color))
+    local.extend(gable_roof(4.8, 4.0, 1.3, 2.9, ROOF_D))
+    for m in local:
+        add(rot_y_mesh(m, rot, x, z))
+
+toko(26, -4.8, 0, (240, 170, 40), (250, 240, 210))       # pom mini / toko
+add(box([0.7, 1.3, 0.55], [24.2, 0.65, -2.6], RED))       # dispenser pom mini
+add(box([0.5, 0.4, 0.1], [24.2, 1.05, -2.3], WHITE))
+person(25, -2.4, 0.4, (240, 170, 40), (60, 60, 70))
+toko(-24, -4.8, 0, (60, 160, 220), (235, 245, 250))       # konter pulsa
+person(-24, -2.4, 0, (60, 160, 220), (55, 55, 65))
+toko(17, 12, math.pi, (90, 200, 220), (240, 250, 250))    # laundry kiloan
+for i in range(3):  # mesin cuci di depan laundry
+    add(box([0.75, 0.95, 0.7], [15.8 + i*1.1, 0.48, 9.6], WHITE))
+    add(cyl(0.26, 0.08, [15.8 + i*1.1, 0.55, 9.22], (90, 140, 180), sections=14, rot_x=math.pi/2))
+person(17, 9.2, math.pi, (90, 200, 220), (70, 70, 90), hat='hijab')
+
+# Halte bus
+local = []
+local.append(box([4.2, 0.25, 1.8], [0, 0.12, 0], STONE))
+for sx in (-1, 1):
+    local.append(box([0.16, 2.4, 0.16], [sx*1.9, 1.2, -0.7], STONE_D))
+local.append(box([4.6, 0.14, 2.2], [0, 2.55, 0], (40, 130, 90)))
+local.append(box([3.4, 0.16, 0.55], [0, 0.75, -0.35], WOOD))
+local.append(box([1.4, 0.45, 0.1], [0, 2.15, 0.85], (40, 130, 90)))
+for m in local:
+    add(rot_y_mesh(m, 0, -10.5, -3.9))
+person(-11.2, -3.6, 0.3, (200, 120, 200), (70, 70, 90), hat='hijab')
+person(-9.6, -3.6, -0.2, (90, 170, 120), (60, 60, 70), scale=0.8)
+
+# Tenda hajatan (tarub) + kursi + sound system
+local = []
+for sx in (-1, 1):
+    for sz in (-1, 1):
+        local.append(cyl(0.08, 2.8, [sx*2.6, 1.4, sz*1.9], STONE_D, sections=8))
+local.append(cone(3.9, 1.6, [0, 2.8, 0], (240, 240, 250), sections=4, rot_y=math.pi/4))
+local.append(box([5.6, 0.5, 0.08], [0, 2.55, 2.05], (220, 80, 140)))  # kain dekor
+for i in range(4):
+    for j in range(2):
+        local.append(box([0.45, 0.5, 0.45], [-1.8 + i*1.2, 0.45, -0.7 + j*1.3], RED))  # kursi
+local.append(box([0.8, 1.5, 0.7], [2.9, 0.95, 1.4], DARK))   # speaker
+local.append(cyl(0.28, 0.1, [2.9, 1.25, 1.02], STONE_D, sections=12, rot_x=math.pi/2))
+local.append(cyl(0.2, 0.1, [2.9, 0.65, 1.02], STONE_D, sections=12, rot_x=math.pi/2))
+for m in local:
+    add(rot_y_mesh(m, 0.15, -20, 26.5))
+person(-20, 24.6, math.pi, (180, 90, 200), (80, 70, 90), hat='hijab')
+
+
 # ---------- export ----------
 scene = trimesh.Scene()
 for i, m in enumerate(meshes):

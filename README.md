@@ -2,7 +2,7 @@
 
 Satu kampung Indonesia lengkap sebagai **library 3D** — low-poly, siap pakai untuk game / Three.js / Blender.
 
-Isinya: rumah joglo, rumah panggung, 7 rumah kampung, warung, masjid berkubah, **balai desa** dengan tiang bendera merah putih, **pasar kecil** 3 lapak, gerobak bakso, pos ronda, lapangan bola dengan pohon beringin, kebun sayur, kandang kambing, kerbau di sawah, orang-orangan sawah, sungai dengan jembatan, bebek, motor, sepeda, pickup, umbul-umbul, saung, sumur, gapura, 4 petak sawah, kolam, pohon kelapa, **sekolah dasar, puskesmas, rumah gadang, bengkel tambal ban, angkringan, taman bermain, angkot, becak, perahu, traktor, tiang listrik, tower air, bedug, sapi, kuda, lampion perempatan,** dan **35 warga** (petani bercaping, pedagang pasar, guru, perawat, tukang bengkel, pemancing, ibu-ibu berhijab, bapak-bapak berpeci, anak sekolah, anak main bola).
+Isinya: rumah joglo, rumah panggung, 7 rumah kampung, warung, masjid berkubah, **balai desa** dengan tiang bendera merah putih, **pasar kecil** 3 lapak, gerobak bakso, pos ronda, lapangan bola dengan pohon beringin, kebun sayur, kandang kambing, kerbau di sawah, orang-orangan sawah, sungai dengan jembatan, bebek, motor, sepeda, pickup, umbul-umbul, saung, sumur, gapura, 4 petak sawah, kolam, pohon kelapa, **sekolah dasar, puskesmas, rumah gadang, bengkel tambal ban, angkringan, taman bermain, angkot, becak, perahu, traktor, tiang listrik, tower air, bedug, sapi, kuda, lampion perempatan,** **pom mini, konter pulsa, laundry kiloan, halte bus, tenda hajatan,** dan **41 warga** (petani bercaping, pedagang pasar, guru, perawat, tukang bengkel, pemancing, ibu-ibu berhijab, bapak-bapak berpeci, anak sekolah, anak main bola).
 
 Modelnya satu file `.glb` (glTF Binary), skala meter, Y-up, lahan ±70 × 70 m. Di library ini modelnya di-embed sebagai base64, jadi tidak ada file binary terpisah yang perlu di-hosting.
 
@@ -48,3 +48,15 @@ Script di `tools/build_kampung.py` adalah generator prosedural kampungnya — ub
 ## Lisensi
 
 MIT
+
+## Aset 2D
+
+Di `assets/2d/` ada **29 sprite SVG** flat: rumah joglo, rumah panggung, masjid, balai desa, sekolah, warung, lapak pasar, gerobak bakso, angkringan, pohon kelapa, beringin, sawah, sungai, gapura, pos ronda, motor, angkot, becak, petani, ibu berhijab, anak sekolah, bapak berpeci, kambing, ayam, kerbau, bebek, bendera, dan umbul-umbul.
+
+```js
+import { ASSETS_2D, asset2DPath } from "kampung-indonesia-3d/2d";
+// ASSETS_2D = ["angkringan", "angkot", ...]
+// asset2DPath("masjid") -> "assets/2d/masjid.svg"
+```
+
+Atau langsung dari CDN: `https://cdn.jsdelivr.net/gh/lwn2210/kampung-indonesia-3d@main/assets/2d/masjid.svg`
