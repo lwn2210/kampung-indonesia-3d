@@ -18,13 +18,27 @@ scene.add(kampung);
 
 ## Pakai langsung dari CDN (tanpa install)
 
-```js
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+Di browser polos, tambahkan import map dulu — `GLTFLoader.js` meng-import bare specifier `"three"`, jadi tanpa pemetaan ini contohnya gagal resolve:
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { loadKampung } from "https://cdn.jsdelivr.net/gh/lwn2210/kampung-indonesia-3d@main/src/index.js";
 
 const kampung = await loadKampung(GLTFLoader);
 scene.add(kampung);
+</script>
 ```
+
+Demo lengkap yang bisa langsung dibuka ada di [`examples/demo.html`](examples/demo.html).
 
 ## API
 
@@ -60,3 +74,5 @@ import { ASSETS_2D, asset2DPath } from "kampung-indonesia-3d/2d";
 ```
 
 Atau langsung dari CDN: `https://cdn.jsdelivr.net/gh/lwn2210/kampung-indonesia-3d@main/assets/2d/masjid.svg`
+
+Scene 2D utuhnya ada di `assets/kampung-2d-scene.svg` — panorama kampung yang disusun dari sprite-sprite di atas.

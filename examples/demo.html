@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampung Indonesia 3D — demo CDN</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f2;font-family:system-ui,sans-serif}
+  #info{position:fixed;left:12px;top:12px;background:rgba(255,255,255,.88);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45}
+  canvas{display:block;touch-action:none}
+</style>
+<!-- Import map ini yang hilang dari contoh CDN di README:
+     GLTFLoader.js meng-import bare specifier "three", jadi browser
+     butuh pemetaan ini sebelum module apa pun dimuat. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="info"><b>Kampung Indonesia 3D</b><br><span id="status">Memuat dari CDN…</span><br>Geser buat muter, scroll/pinch buat zoom.</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadKampung, KAMPUNG_META } from "https://cdn.jsdelivr.net/gh/lwn2210/kampung-indonesia-3d@main/src/index.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe3f2);
+scene.fog = new THREE.Fog(0xbfe3f2, 120, 260);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 500);
+let theta = 0.7, phi = 0.95, radius = 95;
+function placeCamera() {
+  camera.position.set(
+    radius * Math.sin(phi) * Math.sin(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.cos(theta)
+  );
+  camera.lookAt(0, 2, 0);
+}
+placeCamera();
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a5b, 1.1));
+const sun = new THREE.DirectionalLight(0xfff2d9, 2.2);
+sun.position.set(40, 60, 25);
+scene.add(sun);
+
+try {
+  const kampung = await loadKampung(GLTFLoader);
+  scene.add(kampung);
+  document.getElementById("status").textContent =
+    `v CDN @main jalan — ${KAMPUNG_META.villagers} warga, ${KAMPUNG_META.contents.length} jenis isi.`;
+} catch (err) {
+  document.getElementById("status").textContent = "Gagal muat: " + err.message;
+  console.error(err);
+}
+
+let dragging = false, px = 0, py = 0, pinch = 0;
+const el = renderer.domElement;
+el.addEventListener("pointerdown", e => { dragging = true; px = e.clientX; py = e.clientY; el.setPointerCapture(e.pointerId); });
+el.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  theta -= (e.clientX - px) * 0.005;
+  phi = THREE.MathUtils.clamp(phi - (e.clientY - py) * 0.005, 0.25, 1.45);
+  px = e.clientX; py = e.clientY; placeCamera();
+});
+el.addEventListener("pointerup", () => dragging = false);
+el.addEventListener("wheel", e => {
+  radius = THREE.MathUtils.clamp(radius + e.deltaY * 0.05, 30, 180);
+  placeCamera();
+}, { passive: true });
+el.addEventListener("touchmove", e => {
+  if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                         e.touches[0].clientY - e.touches[1].clientY);
+    if (pinch) radius = THREE.MathUtils.clamp(radius * pinch / d, 30, 180);
+    pinch = d; placeCamera();
+  }
+}, { passive: true });
+el.addEventListener("touchend", () => pinch = 0);
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop(() => {
+  if (!dragging) { theta += 0.0006; placeCamera(); }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
